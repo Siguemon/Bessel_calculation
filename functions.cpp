@@ -7,24 +7,24 @@ long int factorial(int n){
 }
 
 // bessel Jn
-double bessel(double x, int n, double eps){
-  double rep = 0;
+long double bessel(double x, int n, double eps){
+  long double rep = 0;
 
-  double old_term = 1./factorial(n+1) * pow((x/2), n);
+  long double old_term = pow((.5 * x), n) * 1./factorial(n);
   rep += old_term;
 
   int k = 1;
 
   while (1){
-    double new_term = -1 * old_term/k/(k+n+1) * (x/2) * (x/2);
+    long double new_term = old_term * 1./k * 1./(n+k) * (-.25 * x * x);
     old_term = new_term;
+
     rep += new_term;
+    k++;
 
     if (std::abs(new_term) < eps){
       // std::cout << k << '\t';
       return rep;
     }
-
-    k++;
   }
 }
