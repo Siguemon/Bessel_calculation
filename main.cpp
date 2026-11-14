@@ -8,14 +8,14 @@ int main(int argc, char* argv[]){
     return 1;
   }
 
-  int n = 1;
+  int n = std::stoi(argv[1]);
   double eps = 1E-6;
 
-  double x = 0;
+  double x = 10;
 
-  while (x<1){
-    std::cout << x << '\t' << bessel(x, n, eps) << std::endl;
-    x += 1E-2;
+  while (x<100){
+    std::cout << x << '\t' << bessel_asym(x, n, eps) << std::endl;
+    x += 1E-1;
   }
 
   return 0;
