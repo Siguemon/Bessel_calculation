@@ -99,11 +99,11 @@ long double bessel_asym(double x, int n, double eps){
   int k = 1;
   bool flag = 1;
 
-  long double new_term, an_ratio_Pn, an_ratio_Qn, new_Pn, new_Qn, new_err;
+  long double an_ratio_Pn = 1./(2*k)/(2*k-1) * 1./64 * (4*n*n - 1) * (4*n*n - 9);
+  long double new_term, an_ratio_Qn, new_Pn, new_Qn, new_err;
 
   while (flag){
-    if (k==1) an_ratio_Pn = 1./(2*k)/(2*k-1) * 1./64 * (4*n*n - 1) * (4*n*n - 9);
-    else      an_ratio_Pn = 1./(2*k)/(2*k-1) * 1./64 * (4*n*n - (2*k-1)*(2*k-1)) * (4*n*n - (2*k-2)*(2*k-2));
+    if (k>1) an_ratio_Pn = 1./(2*k)/(2*k-1) * 1./64 * (4*n*n - (2*k-1)*(2*k-1)) * (4*n*n - (2*k-2)*(2*k-2));
     an_ratio_Qn = 1./(2*k+1)/(2*k) * 1./64 * (4*n*n - (2*k+1)*(2*k+1)) * (4*n*n - (2*k)*(2*k));
 
     new_Pn = old_Pn * (-1./x/x) * an_ratio_Pn;
@@ -112,7 +112,9 @@ long double bessel_asym(double x, int n, double eps){
 
     new_term = cosine(x - n*pi/2 - pi/4, eps) * new_Pn - sine(x - n*pi/2 - pi/4, eps) * new_Qn;
 
-    if ((new_err > old_err) or std::abs(factor * new_err) < eps) flag = 0;
+    std::cout << factor * new_err << '\t';
+
+    if ((new_err > old_err) or std::abs(new_err) < eps) flag = 0;
     else{
       old_term = new_term;
       rep += new_term;

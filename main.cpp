@@ -9,15 +9,20 @@ int main(int argc, char* argv[]){
   }
 
   int n = std::stoi(argv[1]);
-  double eps = 1E-6;
+  double eps = 1E-15;
 
-  double x = 20;
+  long double x = 0;
 
   std::cout << "x\t#iterations\tJ_n(x)" << std::endl;
 
-  while (x<100){
-    std::cout << x << '\t' << bessel_asym(x, n, eps) << std::endl;
-    x += 1E-1;
+  // while (x<327680){
+  //   std::cout << x << '\t' << bessel_asym(x, n, eps) << std::endl;
+  //   x *= 1.01;
+  // }
+
+  while (x<10){
+    std::cout << x << '\t' << bessel_small(x, n, eps) << std::endl;
+    x += .01;
   }
 
   return 0;

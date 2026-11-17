@@ -4,7 +4,7 @@ import numpy as np
 import csv
 import sys
 
-file = r'./data_bessel_asym.txt'
+file = r'./data_bessel.txt'
 
 xx, yy = list(), list()
 kk = list()
@@ -20,8 +20,8 @@ with open(file, 'r') as tmp:
 
         # amp.append(float(row[1]))
         # cosine.append(float(row[2]))
+        # kk.append(int(row[-2]))
 
-        kk.append(int(row[-2]))
         yy.append(float(row[-1]))
 
 
@@ -38,13 +38,12 @@ xtwos, ytwos = xx[~mask], yy[~mask]
 
 ###
 fig = plt.figure(figsize=(10,5))
-grid = plt.GridSpec(2,2)
-ax = fig.add_subplot(grid[0,0], ylabel='$J_0(x)$')
+grid = plt.GridSpec(2,1)
+ax = fig.add_subplot(grid[0,0], yscale='log', ylabel='$J_0(x)$')
 bx = fig.add_subplot(grid[1,0], yscale='log', xlabel='$x$', ylabel='Difference', sharex=ax)
-cx = fig.add_subplot(grid[:,1], xscale='log', yscale='log', xlabel='Amp difference', ylabel='Cosine difference', title='Correlation of difference terms')
 
 #ax
-ax.plot(xx, yy, label='Calculated')
+ax.plot(xx, abs(yy), label='Calculated')
 # ax.plot(xx, amp, label='Amp')
 # ax.plot(xx, cosine, label='Cosine')
 
@@ -53,7 +52,7 @@ yy2 = jv(n, xx)
 amp2 = np.sqrt(2/(np.pi * xx))
 cosine2 = np.cos(xx - n * np.pi/2 - np.pi/4)
 
-ax.plot(xx, yy2, label='True', ls='--')
+ax.plot(xx, abs(yy2), label='True', ls='--')
 # ax.plot(xx, amp2, label='True amp', ls='--')
 # ax.plot(xx, cosine2, label='True cosine', ls='--')
 
