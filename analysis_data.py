@@ -7,9 +7,12 @@ import sys
 file = r'./data_bessel_asym.txt'
 
 xx, yy = list(), list()
+kk = list()
 amp, cosine = list(), list()
 
 with open(file, 'r') as tmp:
+    next(tmp)
+
     spam = csv.reader(tmp, delimiter='\t', quotechar='|')
 
     for row in spam:
@@ -18,12 +21,20 @@ with open(file, 'r') as tmp:
         # amp.append(float(row[1]))
         # cosine.append(float(row[2]))
 
-        yy.append(float(row[1]))
+        kk.append(int(row[-2]))
+        yy.append(float(row[-1]))
 
 
 
 xx, yy = np.array(xx), np.array(yy)
+kk = np.array(kk)
 amp, cosine = np.array(amp), np.array(cosine)
+
+
+mask = (kk == 1)
+
+xones, yones = xx[mask], yy[mask]
+xtwos, ytwos = xx[~mask], yy[~mask]
 
 ###
 fig = plt.figure(figsize=(10,5))
@@ -46,12 +57,18 @@ ax.plot(xx, yy2, label='True', ls='--')
 # ax.plot(xx, amp2, label='True amp', ls='--')
 # ax.plot(xx, cosine2, label='True cosine', ls='--')
 
+# ax.plot(xones, yones, label='ones')
+# ax.plot(xtwos, ytwos, label='twos')
+
 ax.legend()
 
 #bx
 bx.plot(xx, abs(yy - yy2), label='Bessel')
 # bx.plot(xx, abs(amp - amp2), label='Amp')
 # bx.plot(xx, abs(cosine - cosine2), label='Cosine')
+
+# bx.plot(xones, abs(yones - jv(n, xones)), label='ones')
+# bx.plot(xtwos, abs(ytwos - jv(n, xtwos)), label='twos')
 
 bx.plot(xx, np.ones(xx.size) * 1E-6, 'r--')
 bx.text(xx[0], 1E-6, r'$\varepsilon$', ha='right', va='center')

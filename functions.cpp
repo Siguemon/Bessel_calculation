@@ -77,7 +77,7 @@ long double bessel_small(double x, int n, double eps){
     k++;
 
     if (std::abs(new_term) < eps){
-      // std::cout << k << '\t';
+      std::cout << k << '\t'; //display the number of iterations needed to obtain the value for analysis
       return rep;
     }
   }
@@ -85,38 +85,46 @@ long double bessel_small(double x, int n, double eps){
 
 
 long double bessel_asym(double x, int n, double eps){
-  if (x==0) return 0;
+  if (x<=0) return NAN;
 
   long double factor = sqrtl(2./(pi * x));
 
   long double rep = cosine(x - n*pi/2 - pi/4, eps) - sine(x - n*pi/2 - pi/4, eps) * (4*n*n - 1)/(8*x);
 
+  long double old_term = rep;
   long double old_Pn = 1;
   long double old_Qn = (4*n*n - 1)/(8*x);
+  long double old_err = std::abs(old_Qn);
 
   int k = 1;
-
   bool flag = 1;
-  long double old_term = 0;
+
+  long double new_term, an_ratio_Pn, an_ratio_Qn, new_Pn, new_Qn, new_err;
 
   while (flag){
-    long double an_ratio_Pn = 1./(2*k)/(2*k-1) * 1./64 * (4*n*n - (2*k-1)*(2*k-1)) * (4*n*n - (2*k-2)*(2*k-2));
-    long double an_ratio_Qn = 1./(2*k+1)/(2*k) * 1./64 * (4*n*n - (2*k+1)*(2*k+1)) * (4*n*n - (2*k)*(2*k));
+    if (k==1) an_ratio_Pn = 1./(2*k)/(2*k-1) * 1./64 * (4*n*n - 1) * (4*n*n - 9);
+    else      an_ratio_Pn = 1./(2*k)/(2*k-1) * 1./64 * (4*n*n - (2*k-1)*(2*k-1)) * (4*n*n - (2*k-2)*(2*k-2));
+    an_ratio_Qn = 1./(2*k+1)/(2*k) * 1./64 * (4*n*n - (2*k+1)*(2*k+1)) * (4*n*n - (2*k)*(2*k));
 
-    long double new_Pn = old_Pn * (-1./x/x) * an_ratio_Pn;
-    long double new_Qn = old_Qn * (-1./x/x) * an_ratio_Qn;
+    new_Pn = old_Pn * (-1./x/x) * an_ratio_Pn;
+    new_Qn = old_Qn * (-1./x/x) * an_ratio_Qn;
+    new_err = std::abs(new_Pn) + std::abs(new_Qn);
 
-    long double new_term = cosine(x - n*pi/2 - pi/4, eps) * new_Pn - sine(x - n*pi/2 - pi/4, eps) * new_Qn;
+    new_term = cosine(x - n*pi/2 - pi/4, eps) * new_Pn - sine(x - n*pi/2 - pi/4, eps) * new_Qn;
 
-    if (std::abs(new_term) > std::abs(old_term) and k>1 or std::abs(old_term) < eps) flag = 0;
+    if ((new_err > old_err) or std::abs(factor * new_err) < eps) flag = 0;
     else{
       old_term = new_term;
       rep += new_term;
+
+      old_Pn = new_Pn;
+      old_Qn = new_Qn;
+      old_err = new_err;
 
       k++;
     }
   }
 
-  // if (k<20) std::cout << k << std::endl; //'\t';
+  std::cout << k << '\t'; //display the number of iterations needed to obtain the value for analysis
   return factor * rep;
 }

@@ -11,7 +11,9 @@ int main(int argc, char* argv[]){
   int n = std::stoi(argv[1]);
   double eps = 1E-6;
 
-  double x = 10;
+  double x = 20;
+
+  std::cout << "x\t#iterations\tJ_n(x)" << std::endl;
 
   while (x<100){
     std::cout << x << '\t' << bessel_asym(x, n, eps) << std::endl;
