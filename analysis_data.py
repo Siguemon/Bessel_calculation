@@ -29,7 +29,7 @@ amp, cosine = np.array(amp), np.array(cosine)
 fig = plt.figure(figsize=(10,5))
 grid = plt.GridSpec(2,2)
 ax = fig.add_subplot(grid[0,0], ylabel='$J_0(x)$')
-bx = fig.add_subplot(grid[1,0], yscale='log', xlabel='$x$', ylabel='Difference')
+bx = fig.add_subplot(grid[1,0], yscale='log', xlabel='$x$', ylabel='Difference', sharex=ax)
 cx = fig.add_subplot(grid[:,1], xscale='log', yscale='log', xlabel='Amp difference', ylabel='Cosine difference', title='Correlation of difference terms')
 
 #ax
