@@ -77,7 +77,7 @@ long double bessel_small(double x, int n, double eps){
     k++;
 
     if (std::abs(new_term) < eps){
-      // std::cout << k << '\t';
+      std::cout << k << '\t';
       return rep;
     }
   }
@@ -117,6 +117,6 @@ long double bessel_asym(double x, int n, double eps){
     }
   }
 
-  // if (k<20) std::cout << k << std::endl; //'\t';
+  std::cout << k << '\t';
   return factor * rep;
 }
