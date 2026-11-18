@@ -98,5 +98,5 @@ fx.plot(xx2, kk2)
 fig_path = r'./Plots'
 fig_name = r'comparison_iterations'
 
-# plt.savefig(fr'{fig_path}/{fig_name}.png', dpi=300)
+plt.savefig(fr'{fig_path}/{fig_name}.png', dpi=300)
 plt.show()

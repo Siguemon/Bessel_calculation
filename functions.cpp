@@ -112,7 +112,7 @@ long double bessel_asym(double x, int n, double eps){
 
     new_term = cosine(x - n*pi/2 - pi/4, eps) * new_Pn - sine(x - n*pi/2 - pi/4, eps) * new_Qn;
 
-    std::cout << factor * new_err << '\t';
+    // std::cout << factor * new_err << '\t';
 
     if ((new_err > old_err) or std::abs(new_err) < eps) flag = 0;
     else{
