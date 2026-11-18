@@ -108,7 +108,10 @@ long double bessel_asym(double x, int n, double eps){
 
     long double new_term = cosine(x - n*pi/2 - pi/4, eps) * new_Pn - sine(x - n*pi/2 - pi/4, eps) * new_Qn;
 
-    if (std::abs(new_term) > std::abs(old_term) and k>1 or std::abs(old_term) < eps) flag = 0;
+    if (std::abs(new_term) > std::abs(old_term) and k>1 or std::abs(old_term) < eps){
+      std::cout << 'b' << (std::abs(new_term) < std::abs(old_term)) << (std::abs(old_term) < eps) << '\t';
+      flag = 0;
+    }
     else{
       old_term = new_term;
       rep += new_term;

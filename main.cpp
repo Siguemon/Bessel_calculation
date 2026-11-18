@@ -16,7 +16,7 @@ int main(int argc, char* argv[]){
 
   std::cout << "x\t#iterations\tJ_n(x)" << std::endl;
 
-  while (x<327680){
+  while (x<1500){
     std::cout << x << '\t' << std::setprecision(15) << bessel_asym(x, n, eps) << std::endl;
     x *= 1.01;
   }

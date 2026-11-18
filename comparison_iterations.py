@@ -59,6 +59,7 @@ grid = plt.GridSpec(1,2)
 gig = fig.add_subfigure(grid[0]) ; gig.suptitle(r'Small values $\mathcal{O}(x^k)$')
 hig = fig.add_subfigure(grid[1]) ; hig.suptitle(r'Asymptotic $\mathcal{O}(x^{-k})$')
 grid = plt.GridSpec(3,1)
+
 ax = gig.add_subplot(grid[0], ylabel=f'$J_{n}(x)$')
 bx = gig.add_subplot(grid[1], ylabel='Difference', sharex=ax, yscale='log')
 cx = gig.add_subplot(grid[2], xlabel='$x$', ylabel='# of iterations', sharex=ax)
@@ -97,5 +98,5 @@ fx.plot(xx2, kk2)
 fig_path = r'./Plots'
 fig_name = r'comparison_iterations'
 
-plt.savefig(fr'{fig_path}/{fig_name}.png', dpi=300)
+# plt.savefig(fr'{fig_path}/{fig_name}.png', dpi=300)
 plt.show()
