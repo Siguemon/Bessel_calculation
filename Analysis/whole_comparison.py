@@ -4,10 +4,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import sys
 
-class NoFileInput(Exception): pass
+class WrongUsage(Exception): pass
 
 try : pathtofile = sys.argv[1]
-except : raise NoFileInput(fr"Usage : ./{sys.argv[0]} <path/to/file.txt>")
+except : raise WrongUsage(fr"Usage : $ ./{sys.argv[0]} <path/to/file.txt>")
 
 xx, kk, err = list(), list(), list()
 

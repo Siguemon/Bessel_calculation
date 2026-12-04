@@ -15,18 +15,18 @@ def convoluate(data, mean_range=3): #à revoir elle marche bof
     return tot/(val)
 
 ### rest of the prgm
-
-n = int(sys.argv[1])
-mean_range = int(sys.argv[2]) #for convolution of data2
-
-datafile_path = r'./datafiles'
+class WrongUsage(Exception): pass
+try :
+    n = int(sys.argv[1])
+    pathtofile_small = sys.argv[2]
+    pathtofile_asym = sys.argv[3]
+except :
+    raise WrongUsage(fr"Usage : $ ./{sys.argv[0]} <int n> <path/to/small> <path/to/asym>")
 
 ### import & format data from the first file (small values)
-file1 = r'small_bessel.txt'
-
 xx1, yy1, kk1 = list(), list(), list()
 
-with open(fr'{datafile_path}/{file1}') as csvfile:
+with open(pathtofile_small) as csvfile:
     next(csvfile)
     tmp = csv.reader(csvfile, delimiter='\t', quotechar='|')
     for row in tmp :
@@ -37,11 +37,9 @@ with open(fr'{datafile_path}/{file1}') as csvfile:
 xx1, yy1, kk1 = np.array(xx1), np.array(yy1), np.array(kk1)
 
 ### import & format data from the second file (asymptotic development)
-file2 = r'asym_bessel.txt'
-
 xx2, yy2, kk2 = list(), list(), list()
 
-with open(fr'{datafile_path}/{file2}') as csvfile:
+with open(pathtofile_asym) as csvfile:
     next(csvfile)
     tmp = csv.reader(csvfile, delimiter='\t', quotechar='|')
     for row in tmp :
@@ -50,8 +48,6 @@ with open(fr'{datafile_path}/{file2}') as csvfile:
         yy2.append(float(row[-1]))
 
 xx2, yy2, kk2 = np.array(xx2), np.array(yy2), np.array(kk2)
-conv_xx2 = xx2[mean_range:-mean_range-1]
-conv_yy2 = convoluate(abs(yy2), mean_range)
 
 ###mpl part
 fig = plt.figure(figsize=(12,7))
@@ -66,8 +62,8 @@ ax = gig.add_subplot(grid[0], ylabel=f'$J_{n}(x)$')
 ax2 = gig2.add_subplot(grid[0], ylabel=f'$J_{n}(x)$')
 bx = gig.add_subplot(grid[1], ylabel='Difference', sharex=ax, yscale='log')
 bx2 = gig2.add_subplot(grid[1], ylabel='Difference', sharex=ax, yscale='log')
-cx = gig.add_subplot(grid[2], xlabel='$x$', ylabel='# of iterations', xscale='log', yscale='log')
-cx2 = gig2.add_subplot(grid[2], xlabel='$x$', ylabel='# of iterations', xscale='log', yscale='log')
+cx = gig.add_subplot(grid[2], xlabel='$x$', ylabel='# of iterations', xscale='linear', yscale='log')
+cx2 = gig2.add_subplot(grid[2], xlabel='$x$', ylabel='# of iterations', xscale='linear', yscale='log')
 dx = hig.add_subplot(grid[0], xscale='log', yscale='log')
 dx2 = hig2.add_subplot(grid[0], xscale='log', yscale='log')
 ex = hig.add_subplot(grid[1], sharex=dx, yscale='log')
@@ -127,10 +123,10 @@ fx.plot(xx2, kk2)
 fx2.plot(xx2, kk2)
 
 ##faim
-fig_path = r'./Plots'
+fig_path = r'../Plots'
 fig_name = sys.argv[0].split('.')[0] #title of this prgm as pic name
 
-# fig.savefig(fr'{fig_path}/{fig_name}.png', dpi=300, transparent=1)
-# gig2.savefig(fr'{fig_path}/{fig_name}_small.png', dpi=300, transparent=1)
-# hig2.savefig(fr'{fig_path}/{fig_name}_asym.png', dpi=300, transparent=1)
+fig.savefig(fr'{fig_path}/{fig_name}.png', dpi=300, transparent=1, bbox_inches="tight")
+gig2.savefig(fr'{fig_path}/{fig_name}_small.png', dpi=300, transparent=1, bbox_inches="tight")
+hig2.savefig(fr'{fig_path}/{fig_name}_asym.png', dpi=300, transparent=1, bbox_inches="tight")
 plt.show()

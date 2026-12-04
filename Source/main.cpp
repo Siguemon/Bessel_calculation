@@ -20,21 +20,21 @@ int main(int argc, char* argv[]){
   std::cout << "x\t#iterations\tJ_n(x)" << std::endl; //printing the file title
 
   //tset asymptotic
-  // x = 5;
-  //
-  // while (x<100){
-  //   std::cout << x << '\t' << std::scientific << std::setprecision(20) << bessel_asym(x, n, eps) << std::endl;
-  //   x *= 1.001;
-  // }
+  x = 5;
+
+  while (x<500000){
+    std::cout << x << '\t' << std::scientific << std::setprecision(20) << bessel_asym(x, n, eps) << std::endl;
+    x *= 1.00577;
+  }
 
 
   //test small
-  x = 0;
-
-  while (x<20){
-    std::cout << x << '\t' << std::scientific << std::setprecision(20) << bessel_small(x, n, eps) << std::endl;
-    x += .01;
-  }
+  // x = 0;
+  //
+  // while (x<20){
+  //   std::cout << x << '\t' << std::scientific << std::setprecision(20) << bessel_small(x, n, eps) << std::endl;
+  //   x += .01;
+  // }
 
 
   // total bessel function

@@ -90,32 +90,28 @@ long double bessel_asym(long double x, int n, long double eps){
 
   long double factor = sqrtl(2.L/(pi * x));
 
-  // long double rep = cosine(x - n*pi/2 - pi/4, eps) - sine(x - n*pi/2 - pi/4, eps) * (4*n*n - 1)/(8*x);
-  long double rep = cosl(x - n*pi/2 - pi/4) - sinl(x - n*pi/2 - pi/4) * (4*n*n - 1)/(8*x);
+  long double rep = cosl(x - n*pi/2.L - pi/4.L) - sinl(x - n*pi/2.L - pi/4.L) * (4.L*n*n - 1.L)/(8.L*x);
 
   long double old_term = rep;
-  long double old_Pn = 1;
-  long double old_Qn = (4*n*n - 1)/(8*x);
+  long double old_Pn = 1.L;
+  long double old_Qn = (4.L*n*n - 1.L)/(8.L*x);
   long double old_err = std::abs(old_Pn) + std::abs(old_Qn);
 
   int k = 1;
   bool flag = 1;
 
-  long double an_ratio_Pn = 1.L/(2*k)/(2*k-1) * 1.L/64 * (4*n*n - 1) * (4*n*n - 9);
+  long double an_ratio_Pn = 1.L/(2.L*k)/(2*k-1.L) * 1.L/64.L * (4.L*n*n - 1.L) * (4.L*n*n - 9.L);
   long double new_term, an_ratio_Qn, new_Pn, new_Qn, new_err;
 
   while (flag){
-    if (k>1) an_ratio_Pn = 1.L/(2*k)/(2*k-1) * 1.L/64 * (4*n*n - (4*k-1)*(4*k-1)) * (4*n*n - (4*k-3)*(4*k-3));
-    an_ratio_Qn = 1.L/(2*k+1)/(2*k) * 1.L/64 * (4*n*n - (4*k+1)*(4*k+1)) * (4*n*n - (4*k-1)*(4*k-1));
+    if (k>1) an_ratio_Pn = 1.L/(2.L*k)/(2.L*k-1.L) * 1.L/64.L * (4.L*n*n - (4.L*k-1.L)*(4.L*k-1.L)) * (4.L*n*n - (4.L*k-3.L)*(4.L*k-3.L));
+    an_ratio_Qn = 1.L/(2.L*k+1.L)/(2.L*k) * 1.L/64.L * (4.L*n*n - (4.L*k+1.L)*(4.L*k+1.L)) * (4.L*n*n - (4.L*k-1.L)*(4.L*k-1.L));
 
     new_Pn = old_Pn * (-1.L/x/x) * an_ratio_Pn;
     new_Qn = old_Qn * (-1.L/x/x) * an_ratio_Qn;
     new_err = std::abs(new_Pn) + std::abs(new_Qn);
 
-    // new_term = cosine(x - n*pi/2 - pi/4, eps) * new_Pn - sine(x - n*pi/2 - pi/4, eps) * new_Qn;
-    new_term = cosl(x - n*pi/2 - pi/4) * new_Pn - sinl(x - n*pi/2 - pi/4) * new_Qn;
-
-    // if (k<100) std::cout << std::endl << k << '\t' << new_Pn << '\t' << new_Qn << '\t' << factor * new_err << std::endl;
+    new_term = cosl(x - n*pi/2.L - pi/4.L) * new_Pn - sinl(x - n*pi/2.L - pi/4.L) * new_Qn;
 
     if ((std::abs(new_Pn) > std::abs(old_Pn)) or (std::abs(new_Qn) > std::abs(old_Qn))) flag = 0;
     else{
